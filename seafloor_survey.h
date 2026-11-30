@@ -1,23 +1,23 @@
-/*
- * STUDENT CODE - OPTIONAL - EDIT, REPLACE, OR DELETE
- */
-
 #pragma once
 
+#include <cstddef>
 #include <vector>
-
 #include "mothership.h"
 
 class SeafloorSurvey
 {
 public:
-  void recordDebris(Location location);
-  int getSignalStrength(Location location) const;
-
-  // bool hasDebris() const; // EXAMPLE
+    void reset(int robotCount);
+    void recordDebris(Location location);
+    int getSignalStrength(Location location) const;
+    // Call only when all robots that could use older debris have passed it.
+    void discardBefore(int robot, int segment);
 
 private:
-  std::vector<Location> debrisLocations; // TOY APPROACH
-
-  // int discoveriesRecorded = 0; // EXAMPLE
+    struct History
+    {
+        std::vector<int> segments;
+        std::size_t first = 0;
+    };
+    std::vector<History> histories;
 };
