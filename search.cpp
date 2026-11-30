@@ -115,7 +115,8 @@ SearchResult Search::findShipwreck()
 
     // One debris discovery is worth exploring two signal radii farther.
     // The distance penalty favors less explored paths
-    constexpr long long SIGNAL_WEIGHT = 2LL * SIGNAL_RANGE;
+    constexpr long long SIGNAL_WEIGHT =
+    static_cast<long long>(TETHER_LENGTH) + 1;
     constexpr long long STAY_BONUS = 5LL * SWITCH_COST;
 
     auto refresh = [&](int r)
